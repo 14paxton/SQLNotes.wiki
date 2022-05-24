@@ -1,7 +1,10 @@
 ## **Change a foreign key constraint**
 
-### [**Modify Constraint By Adding Delete
-Cascade**](https://gist.github.com/14paxton/a5c69e1c4fc29bf91c0f7b626b612450)
+### Modify Constraint By Adding Delete
+Cascade (https://gist.github.com/14paxton/a5c69e1c4fc29bf91c0f7b626b612450)
+
+## **Available DataTypes**
+
 
 ### boolean
 
