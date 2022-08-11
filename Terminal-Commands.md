@@ -28,8 +28,8 @@ SHOW VARIABLES WHERE Variable_Name LIKE "%dir"
  
 
 ### MySQL import 
-``bash
 
+```bash
 LOAD DATA LOCAL INFILE 'C:/Groovy/englishData.csv' INTO TABLE original_data 
 
 FIELDS TERMINATED BY ','  
