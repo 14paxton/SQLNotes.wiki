@@ -38,3 +38,8 @@ ENCLOSED BY '"'
 
 LINES TERMINATED BY '\r\n' 
 ```
+
+### Show db users
+```bash
+SELECT user,authentication_string,plugin,host FROM mysql.user;
+```
