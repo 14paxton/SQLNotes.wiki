@@ -1,714 +1,712 @@
-## **Change a foreign key constraint**
+# Available DataTypes
 
-### Modify Constraint By Adding Delete
-Cascade (https://gist.github.com/14paxton/a5c69e1c4fc29bf91c0f7b626b612450)
+## Code used to get Types
 
-## **Available DataTypes**
+```groovy
+@Grab('org.liquibase:liquibase-core:3.5.1')
 
+import liquibase.database.core.*
+import liquibase.datatype.core.*
 
-### boolean
+def
+        datatypes = [BooleanType, TinyIntType, IntType, MediumIntType, BigIntType, FloatType, DoubleType, DecimalType, NumberType, BlobType, DatabaseFunctionType, UnknownType, DateTimeType, TimeType, TimestampType, DateType, CharType, VarcharType, NCharType, NVarcharType, ClobType, CurrencyType, UUIDType]
+def
+        databases = [MySQLDatabase, SQLiteDatabase, H2Database, PostgresDatabase, UnsupportedDatabase, DB2Database, MSSQLDatabase, OracleDatabase, HsqlDatabase, FirebirdDatabase, DerbyDatabase, InformixDatabase, SybaseDatabase, SybaseASADatabase]
+datatypes.each {
+    def datatype = it.newInstance()
+    datatype.finishInitialization("")
+    println datatype.name
+    databases.each { println "$it.simpleName: ${datatype.toDatabaseDataType(it.newInstance())}" }
+    println ''
+} 
+```
 
-MySQLDatabase: BIT(1)
+## boolean
 
-SQLiteDatabase: BOOLEAN
+`MySQLDatabase` : BIT(1)
 
-H2Database: BOOLEAN
+`SQLiteDatabase` : BOOLEAN
 
-PostgresDatabase: BOOLEAN
+`H2Database` : BOOLEAN
 
-UnsupportedDatabase: BOOLEAN
+`PostgresDatabase` : BOOLEAN
 
-DB2Database: SMALLINT
+`UnsupportedDatabase` : BOOLEAN
 
-MSSQLDatabase: \[bit\]
+`DB2Database` : SMALLINT
 
-OracleDatabase: NUMBER(1)
+`MSSQLDatabase` : [bit]
 
-HsqlDatabase: BOOLEAN
+`OracleDatabase` : NUMBER(1)
 
-FirebirdDatabase: SMALLINT
+`HsqlDatabase` : BOOLEAN
 
-DerbyDatabase: SMALLINT
+`FirebirdDatabase` : SMALLINT
 
-InformixDatabase: BOOLEAN
+`DerbyDatabase` : SMALLINT
 
-SybaseDatabase: BIT
+`InformixDatabase` : BOOLEAN
 
-SybaseASADatabase: BIT
+`SybaseDatabase` : BIT
 
-### tinyint
+`SybaseASADatabase` : BIT
 
-MySQLDatabase: TINYINT
+## tinyint
 
-SQLiteDatabase: TINYINT
+`MySQLDatabase` : TINYINT
 
-H2Database: TINYINT
+`SQLiteDatabase` : TINYINT
 
-PostgresDatabase: SMALLINT
+`H2Database` : TINYINT
 
-UnsupportedDatabase: TINYINT
+`PostgresDatabase` : SMALLINT
 
-DB2Database: SMALLINT
+`UnsupportedDatabase` : TINYINT
 
-MSSQLDatabase: \[tinyint\]
+`DB2Database` : SMALLINT
 
-OracleDatabase: NUMBER(3)
+`MSSQLDatabase` : [tinyint]
 
-HsqlDatabase: TINYINT
+`OracleDatabase` : NUMBER(3)
 
-FirebirdDatabase: SMALLINT
+`HsqlDatabase` : TINYINT
 
-DerbyDatabase: SMALLINT
+`FirebirdDatabase` : SMALLINT
 
-InformixDatabase: TINYINT
+`DerbyDatabase` : SMALLINT
 
-SybaseDatabase: TINYINT
+`InformixDatabase` : TINYINT
 
-SybaseASADatabase: TINYINT
+`SybaseDatabase` : TINYINT
 
-### int
+`SybaseASADatabase` : TINYINT
 
-MySQLDatabase: INT
+## int
 
-SQLiteDatabase: INTEGER
+`MySQLDatabase` : INT
 
-H2Database: INT
+`SQLiteDatabase` : INTEGER
 
-PostgresDatabase: INT
+`H2Database` : INT
 
-UnsupportedDatabase: INT
+`PostgresDatabase` : INT
 
-DB2Database: INTEGER
+`UnsupportedDatabase` : INT
 
-MSSQLDatabase: \[int\]
+`DB2Database` : INTEGER
 
-OracleDatabase: INTEGER
+`MSSQLDatabase` : [int]
 
-HsqlDatabase: INT
+`OracleDatabase` : INTEGER
 
-FirebirdDatabase: INT
+`HsqlDatabase` : INT
 
-DerbyDatabase: INTEGER
+`FirebirdDatabase` : INT
 
-InformixDatabase: INT
+`DerbyDatabase` : INTEGER
 
-SybaseDatabase: INT
+`InformixDatabase` : INT
 
-SybaseASADatabase: INT
+`SybaseDatabase` : INT
 
-### mediumint
+`SybaseASADatabase` : INT
 
-MySQLDatabase: MEDIUMINT
+## mediumint
 
-SQLiteDatabase: MEDIUMINT
+`MySQLDatabase` : MEDIUMINT
 
-H2Database: MEDIUMINT
+`SQLiteDatabase` : MEDIUMINT
 
-PostgresDatabase: MEDIUMINT
+`H2Database` : MEDIUMINT
 
-UnsupportedDatabase: MEDIUMINT
+`PostgresDatabase` : MEDIUMINT
 
-DB2Database: MEDIUMINT
+`UnsupportedDatabase` : MEDIUMINT
 
-MSSQLDatabase: \[int\]
+`DB2Database` : MEDIUMINT
 
-OracleDatabase: MEDIUMINT
+`MSSQLDatabase` : [int]
 
-HsqlDatabase: MEDIUMINT
+`OracleDatabase` : MEDIUMINT
 
-FirebirdDatabase: MEDIUMINT
+`HsqlDatabase` : MEDIUMINT
 
-DerbyDatabase: MEDIUMINT
+`FirebirdDatabase` : MEDIUMINT
 
-InformixDatabase: MEDIUMINT
+`DerbyDatabase` : MEDIUMINT
 
-SybaseDatabase: MEDIUMINT
+`InformixDatabase` : MEDIUMINT
 
-SybaseASADatabase: MEDIUMINT
+`SybaseDatabase` : MEDIUMINT
 
-### bigint
+`SybaseASADatabase` : MEDIUMINT
 
-MySQLDatabase: BIGINT
+## bigint
 
-SQLiteDatabase: BIGINT
+`MySQLDatabase` : BIGINT
 
-H2Database: BIGINT
+`SQLiteDatabase` : BIGINT
 
-PostgresDatabase: BIGINT
+`H2Database` : BIGINT
 
-UnsupportedDatabase: BIGINT
+`PostgresDatabase` : BIGINT
 
-DB2Database: BIGINT
+`UnsupportedDatabase` : BIGINT
 
-MSSQLDatabase: \[bigint\]
+`DB2Database` : BIGINT
 
-OracleDatabase: NUMBER(38, 0)
+`MSSQLDatabase` : [bigint]
 
-HsqlDatabase: BIGINT
+`OracleDatabase` : NUMBER(38, 0)
 
-FirebirdDatabase: BIGINT
+`HsqlDatabase` : BIGINT
 
-DerbyDatabase: BIGINT
+`FirebirdDatabase` : BIGINT
 
-InformixDatabase: INT8
+`DerbyDatabase` : BIGINT
 
-SybaseDatabase: BIGINT
+`InformixDatabase` : INT8
 
-SybaseASADatabase: BIGINT
+`SybaseDatabase` : BIGINT
 
-### float
+`SybaseASADatabase` : BIGINT
 
-MySQLDatabase: FLOAT
+## float
 
-SQLiteDatabase: FLOAT
+`MySQLDatabase` : FLOAT
 
-H2Database: FLOAT
+`SQLiteDatabase` : FLOAT
 
-PostgresDatabase: FLOAT
+`H2Database` : FLOAT
 
-UnsupportedDatabase: FLOAT
+`PostgresDatabase` : FLOAT
 
-DB2Database: FLOAT
+`UnsupportedDatabase` : FLOAT
 
-MSSQLDatabase: \[float\](53)
+`DB2Database` : FLOAT
 
-OracleDatabase: FLOAT
+`MSSQLDatabase` : [float](53)
 
-HsqlDatabase: FLOAT
+`OracleDatabase` : FLOAT
 
-FirebirdDatabase: FLOAT
+`HsqlDatabase` : FLOAT
 
-DerbyDatabase: FLOAT
+`FirebirdDatabase` : FLOAT
 
-InformixDatabase: FLOAT
+`DerbyDatabase` : FLOAT
 
-SybaseDatabase: FLOAT
+`InformixDatabase` : FLOAT
 
-SybaseASADatabase: FLOAT
+`SybaseDatabase` : FLOAT
 
-### double
+`SybaseASADatabase` : FLOAT
 
-MySQLDatabase: DOUBLE
+## double
 
-SQLiteDatabase: DOUBLE
+`MySQLDatabase` : DOUBLE
 
-H2Database: DOUBLE
+`SQLiteDatabase` : DOUBLE
 
-PostgresDatabase: DOUBLE PRECISION
+`H2Database` : DOUBLE
 
-UnsupportedDatabase: DOUBLE
+`PostgresDatabase` : DOUBLE PRECISION
 
-DB2Database: DOUBLE
+`UnsupportedDatabase` : DOUBLE
 
-MSSQLDatabase: \[float\](53)
+`DB2Database` : DOUBLE
 
-OracleDatabase: FLOAT(24)
+`MSSQLDatabase` : [float](53)
 
-HsqlDatabase: DOUBLE
+`OracleDatabase` : FLOAT(24)
 
-FirebirdDatabase: DOUBLE PRECISION
+`HsqlDatabase` : DOUBLE
 
-DerbyDatabase: DOUBLE
+`FirebirdDatabase` : DOUBLE PRECISION
 
-InformixDatabase: DOUBLE PRECISION
+`DerbyDatabase` : DOUBLE
 
-SybaseDatabase: DOUBLE
+`InformixDatabase` : DOUBLE PRECISION
 
-SybaseASADatabase: DOUBLE
+`SybaseDatabase` : DOUBLE
 
-### decimal
+`SybaseASADatabase` : DOUBLE
 
-MySQLDatabase: DECIMAL
+## decimal
 
-SQLiteDatabase: DECIMAL
+`MySQLDatabase` : DECIMAL
 
-H2Database: DECIMAL
+`SQLiteDatabase` : DECIMAL
 
-PostgresDatabase: DECIMAL
+`H2Database` : DECIMAL
 
-UnsupportedDatabase: DECIMAL
+`PostgresDatabase` : DECIMAL
 
-DB2Database: DECIMAL
+`UnsupportedDatabase` : DECIMAL
 
-MSSQLDatabase: \[decimal\](18, 0)
+`DB2Database` : DECIMAL
 
-OracleDatabase: DECIMAL
+`MSSQLDatabase` : [decimal](18, 0)
 
-HsqlDatabase: DECIMAL
+`OracleDatabase` : DECIMAL
 
-FirebirdDatabase: DECIMAL
+`HsqlDatabase` : DECIMAL
 
-DerbyDatabase: DECIMAL
+`FirebirdDatabase` : DECIMAL
 
-InformixDatabase: DECIMAL
+`DerbyDatabase` : DECIMAL
 
-SybaseDatabase: DECIMAL
+`InformixDatabase` : DECIMAL
 
-SybaseASADatabase: DECIMAL
+`SybaseDatabase` : DECIMAL
 
-### number
+`SybaseASADatabase` : DECIMAL
 
-MySQLDatabase: numeric
+## number
 
-SQLiteDatabase: NUMBER
+`MySQLDatabase` : numeric
 
-H2Database: NUMBER
+`SQLiteDatabase` : NUMBER
 
-PostgresDatabase: numeric
+`H2Database` : NUMBER
 
-UnsupportedDatabase: NUMBER
+`PostgresDatabase` : numeric
 
-DB2Database: numeric
+`UnsupportedDatabase` : NUMBER
 
-MSSQLDatabase: \[numeric\](18, 0)
+`DB2Database` : numeric
 
-OracleDatabase: NUMBER
+`MSSQLDatabase` : [numeric](18, 0)
 
-HsqlDatabase: numeric
+`OracleDatabase` : NUMBER
 
-FirebirdDatabase: numeric
+`HsqlDatabase` : numeric
 
-DerbyDatabase: numeric
+`FirebirdDatabase` : numeric
 
-InformixDatabase: numeric
+`DerbyDatabase` : numeric
 
-SybaseDatabase: numeric
+`InformixDatabase` : numeric
 
-SybaseASADatabase: numeric
+`SybaseDatabase` : numeric
 
-### blob
+`SybaseASADatabase` : numeric
 
-MySQLDatabase: LONGBLOB
+## blob
 
-SQLiteDatabase: BLOB
+`MySQLDatabase` : LONGBLOB
 
-H2Database: BLOB
+`SQLiteDatabase` : BLOB
 
-PostgresDatabase: BYTEA
+`H2Database` : BLOB
 
-UnsupportedDatabase: BLOB
+`PostgresDatabase` : BYTEA
 
-DB2Database: BLOB
+`UnsupportedDatabase` : BLOB
 
-MSSQLDatabase: \[varbinary\](MAX)
+`DB2Database` : BLOB
 
-OracleDatabase: BLOB
+`MSSQLDatabase` : [varbinary](MAX)
 
-HsqlDatabase: BLOB
+`OracleDatabase` : BLOB
 
-FirebirdDatabase: BLOB
+`HsqlDatabase` : BLOB
 
-DerbyDatabase: BLOB
+`FirebirdDatabase` : BLOB
 
-InformixDatabase: BLOB
+`DerbyDatabase` : BLOB
 
-SybaseDatabase: IMAGE
+`InformixDatabase` : BLOB
 
-SybaseASADatabase: LONG BINARY
+`SybaseDatabase` : IMAGE
 
-### function
+`SybaseASADatabase` : LONG BINARY
 
-MySQLDatabase: FUNCTION
+## function
 
-SQLiteDatabase: FUNCTION
+`MySQLDatabase` : FUNCTION
 
-H2Database: FUNCTION
+`SQLiteDatabase` : FUNCTION
 
-PostgresDatabase: FUNCTION
+`H2Database` : FUNCTION
 
-UnsupportedDatabase: FUNCTION
+`PostgresDatabase` : FUNCTION
 
-DB2Database: FUNCTION
+`UnsupportedDatabase` : FUNCTION
 
-MSSQLDatabase: \[function\]
+`DB2Database` : FUNCTION
 
-OracleDatabase: FUNCTION
+`MSSQLDatabase` : [function]
 
-HsqlDatabase: FUNCTION
+`OracleDatabase` : FUNCTION
 
-FirebirdDatabase: FUNCTION
+`HsqlDatabase` : FUNCTION
 
-DerbyDatabase: FUNCTION
+`FirebirdDatabase` : FUNCTION
 
-InformixDatabase: FUNCTION
+`DerbyDatabase` : FUNCTION
 
-SybaseDatabase: FUNCTION
+`InformixDatabase` : FUNCTION
 
-SybaseASADatabase: FUNCTION
+`SybaseDatabase` : FUNCTION
 
-### UNKNOWN
+`SybaseASADatabase` : FUNCTION
 
-MySQLDatabase: UNKNOWN
+## UNKNOWN
 
-SQLiteDatabase: UNKNOWN
+`MySQLDatabase` : UNKNOWN
 
-H2Database: UNKNOWN
+`SQLiteDatabase` : UNKNOWN
 
-PostgresDatabase: UNKNOWN
+`H2Database` : UNKNOWN
 
-UnsupportedDatabase: UNKNOWN
+`PostgresDatabase` : UNKNOWN
 
-DB2Database: UNKNOWN
+`UnsupportedDatabase` : UNKNOWN
 
-MSSQLDatabase: \[UNKNOWN\]
+`DB2Database` : UNKNOWN
 
-OracleDatabase: UNKNOWN
+`MSSQLDatabase` : [UNKNOWN]
 
-HsqlDatabase: UNKNOWN
+`OracleDatabase` : UNKNOWN
 
-FirebirdDatabase: UNKNOWN
+`HsqlDatabase` : UNKNOWN
 
-DerbyDatabase: UNKNOWN
+`FirebirdDatabase` : UNKNOWN
 
-InformixDatabase: UNKNOWN
+`DerbyDatabase` : UNKNOWN
 
-SybaseDatabase: UNKNOWN
+`InformixDatabase` : UNKNOWN
 
-SybaseASADatabase: UNKNOWN
+`SybaseDatabase` : UNKNOWN
 
-### datetime
+`SybaseASADatabase` : UNKNOWN
 
-MySQLDatabase: datetime
+## datetime
 
-SQLiteDatabase: TEXT
+`MySQLDatabase` : datetime
 
-H2Database: TIMESTAMP
+`SQLiteDatabase` : TEXT
 
-PostgresDatabase: TIMESTAMP WITHOUT TIME ZONE
+`H2Database` : TIMESTAMP
 
-UnsupportedDatabase: datetime
+`PostgresDatabase` : TIMESTAMP WITHOUT TIME ZONE
 
-DB2Database: TIMESTAMP
+`UnsupportedDatabase` : datetime
 
-MSSQLDatabase: \[datetime\]
+`DB2Database` : TIMESTAMP
 
-OracleDatabase: TIMESTAMP
+`MSSQLDatabase` : [datetime]
 
-HsqlDatabase: TIMESTAMP
+`OracleDatabase` : TIMESTAMP
 
-FirebirdDatabase: TIMESTAMP
+`HsqlDatabase` : TIMESTAMP
 
-DerbyDatabase: TIMESTAMP
+`FirebirdDatabase` : TIMESTAMP
 
-InformixDatabase: DATETIME YEAR TO FRACTION(5)
+`DerbyDatabase` : TIMESTAMP
 
-SybaseDatabase: datetime
+`InformixDatabase` : DATETIME YEAR TO FRACTION(5)
 
-SybaseASADatabase: datetime
+`SybaseDatabase` : datetime
 
-### time
+`SybaseASADatabase` : datetime
 
-MySQLDatabase: time
+## time
 
-SQLiteDatabase: time
+`MySQLDatabase` : time
 
-H2Database: time
+`SQLiteDatabase` : time
 
-PostgresDatabase: TIME WITHOUT TIME ZONE
+`H2Database` : time
 
-UnsupportedDatabase: time
+`PostgresDatabase` : TIME WITHOUT TIME ZONE
 
-DB2Database: time
+`UnsupportedDatabase` : time
 
-MSSQLDatabase: \[time\](7)
+`DB2Database` : time
 
-OracleDatabase: DATE
+`MSSQLDatabase` : [time](7)
 
-HsqlDatabase: time
+`OracleDatabase` : DATE
 
-FirebirdDatabase: time
+`HsqlDatabase` : time
 
-DerbyDatabase: time
+`FirebirdDatabase` : time
 
-InformixDatabase: INTERVAL HOUR TO FRACTION(5)
+`DerbyDatabase` : time
 
-SybaseDatabase: time
+`InformixDatabase` : INTERVAL HOUR TO FRACTION(5)
 
-SybaseASADatabase: time
+`SybaseDatabase` : time
 
-### timestamp
+`SybaseASADatabase` : time
 
-MySQLDatabase: timestamp
+## timestamp
 
-SQLiteDatabase: TEXT
+`MySQLDatabase` : timestamp
 
-H2Database: TIMESTAMP
+`SQLiteDatabase` : TEXT
 
-PostgresDatabase: TIMESTAMP WITHOUT TIME ZONE
+`H2Database` : TIMESTAMP
 
-UnsupportedDatabase: timestamp
+`PostgresDatabase` : TIMESTAMP WITHOUT TIME ZONE
 
-DB2Database: timestamp
+`UnsupportedDatabase` : timestamp
 
-MSSQLDatabase: \[datetime\]
+`DB2Database` : timestamp
 
-OracleDatabase: TIMESTAMP
+`MSSQLDatabase` : [datetime]
 
-HsqlDatabase: TIMESTAMP
+`OracleDatabase` : TIMESTAMP
 
-FirebirdDatabase: TIMESTAMP
+`HsqlDatabase` : TIMESTAMP
 
-DerbyDatabase: TIMESTAMP
+`FirebirdDatabase` : TIMESTAMP
 
-InformixDatabase: DATETIME YEAR TO FRACTION(5)
+`DerbyDatabase` : TIMESTAMP
 
-SybaseDatabase: datetime
+`InformixDatabase` : DATETIME YEAR TO FRACTION(5)
 
-SybaseASADatabase: timestamp
+`SybaseDatabase` : datetime
 
-### date
+`SybaseASADatabase` : timestamp
 
-MySQLDatabase: date
+## date
 
-SQLiteDatabase: date
+`MySQLDatabase` : date
 
-H2Database: date
+`SQLiteDatabase` : date
 
-PostgresDatabase: date
+`H2Database` : date
 
-UnsupportedDatabase: date
+`PostgresDatabase` : date
 
-DB2Database: date
+`UnsupportedDatabase` : date
 
-MSSQLDatabase: \[date\]
+`DB2Database` : date
 
-OracleDatabase: date
+`MSSQLDatabase` : [date]
 
-HsqlDatabase: date
+`OracleDatabase` : date
 
-FirebirdDatabase: date
+`HsqlDatabase` : date
 
-DerbyDatabase: date
+`FirebirdDatabase` : date
 
-InformixDatabase: date
+`DerbyDatabase` : date
 
-SybaseDatabase: date
+`InformixDatabase` : date
 
-SybaseASADatabase: date
+`SybaseDatabase` : date
 
-### char
+`SybaseASADatabase` : date
 
-MySQLDatabase: CHAR
+## char
 
-SQLiteDatabase: CHAR
+`MySQLDatabase` : CHAR
 
-H2Database: CHAR
+`SQLiteDatabase` : CHAR
 
-PostgresDatabase: CHAR
+`H2Database` : CHAR
 
-UnsupportedDatabase: CHAR
+`PostgresDatabase` : CHAR
 
-DB2Database: CHAR
+`UnsupportedDatabase` : CHAR
 
-MSSQLDatabase: \[char\](1)
+`DB2Database` : CHAR
 
-OracleDatabase: CHAR
+`MSSQLDatabase` : [char](1)
 
-HsqlDatabase: CHAR
+`OracleDatabase` : CHAR
 
-FirebirdDatabase: CHAR
+`HsqlDatabase` : CHAR
 
-DerbyDatabase: CHAR
+`FirebirdDatabase` : CHAR
 
-InformixDatabase: CHAR
+`DerbyDatabase` : CHAR
 
-SybaseDatabase: CHAR
+`InformixDatabase` : CHAR
 
-SybaseASADatabase: CHAR
+`SybaseDatabase` : CHAR
 
-### varchar
+`SybaseASADatabase` : CHAR
 
-MySQLDatabase: VARCHAR
+## varchar
 
-SQLiteDatabase: VARCHAR
+`MySQLDatabase` : VARCHAR
 
-H2Database: VARCHAR
+`SQLiteDatabase` : VARCHAR
 
-PostgresDatabase: VARCHAR
+`H2Database` : VARCHAR
 
-UnsupportedDatabase: VARCHAR
+`PostgresDatabase` : VARCHAR
 
-DB2Database: VARCHAR
+`UnsupportedDatabase` : VARCHAR
 
-MSSQLDatabase: \[varchar\](1)
+`DB2Database` : VARCHAR
 
-OracleDatabase: VARCHAR2
+`MSSQLDatabase` : [varchar](1)
 
-HsqlDatabase: VARCHAR
+`OracleDatabase` : VARCHAR2
 
-FirebirdDatabase: VARCHAR
+`HsqlDatabase` : VARCHAR
 
-DerbyDatabase: VARCHAR
+`FirebirdDatabase` : VARCHAR
 
-InformixDatabase: VARCHAR
+`DerbyDatabase` : VARCHAR
 
-SybaseDatabase: VARCHAR
+`InformixDatabase` : VARCHAR
 
-SybaseASADatabase: VARCHAR
+`SybaseDatabase` : VARCHAR
 
-### nchar
+`SybaseASADatabase` : VARCHAR
 
-MySQLDatabase: NCHAR
+## nchar
 
-SQLiteDatabase: NCHAR
+`MySQLDatabase` : NCHAR
 
-H2Database: NCHAR
+`SQLiteDatabase` : NCHAR
 
-PostgresDatabase: NCHAR
+`H2Database` : NCHAR
 
-UnsupportedDatabase: NCHAR
+`PostgresDatabase` : NCHAR
 
-DB2Database: NCHAR
+`UnsupportedDatabase` : NCHAR
 
-MSSQLDatabase: \[nchar\](1)
+`DB2Database` : NCHAR
 
-OracleDatabase: NCHAR
+`MSSQLDatabase` : [nchar](1)
 
-HsqlDatabase: CHAR
+`OracleDatabase` : NCHAR
 
-FirebirdDatabase: NCHAR
+`HsqlDatabase` : CHAR
 
-DerbyDatabase: NCHAR
+`FirebirdDatabase` : NCHAR
 
-InformixDatabase: NCHAR
+`DerbyDatabase` : NCHAR
 
-SybaseDatabase: NCHAR
+`InformixDatabase` : NCHAR
 
-SybaseASADatabase: NCHAR
+`SybaseDatabase` : NCHAR
 
-### nvarchar
+`SybaseASADatabase` : NCHAR
 
-MySQLDatabase: NVARCHAR
+## nvarchar
 
-SQLiteDatabase: NVARCHAR
+`MySQLDatabase` : NVARCHAR
 
-H2Database: NVARCHAR
+`SQLiteDatabase` : NVARCHAR
 
-PostgresDatabase: VARCHAR
+`H2Database` : NVARCHAR
 
-UnsupportedDatabase: NVARCHAR
+`PostgresDatabase` : VARCHAR
 
-DB2Database: NVARCHAR
+`UnsupportedDatabase` : NVARCHAR
 
-MSSQLDatabase: \[nvarchar\](1)
+`DB2Database` : NVARCHAR
 
-OracleDatabase: NVARCHAR2
+`MSSQLDatabase` : [nvarchar](1)
 
-HsqlDatabase: VARCHAR
+`OracleDatabase` : NVARCHAR2
 
-FirebirdDatabase: NVARCHAR
+`HsqlDatabase` : VARCHAR
 
-DerbyDatabase: VARCHAR
+`FirebirdDatabase` : NVARCHAR
 
-InformixDatabase: NVARCHAR
+`DerbyDatabase` : VARCHAR
 
-SybaseDatabase: NVARCHAR
+`InformixDatabase` : NVARCHAR
 
-SybaseASADatabase: NVARCHAR
+`SybaseDatabase` : NVARCHAR
 
-### clob
+`SybaseASADatabase` : NVARCHAR
 
-MySQLDatabase: LONGTEXT
+## clob
 
-SQLiteDatabase: TEXT
+`MySQLDatabase` : LONGTEXT
 
-H2Database: CLOB
+`SQLiteDatabase` : TEXT
 
-PostgresDatabase: TEXT
+`H2Database` : CLOB
 
-UnsupportedDatabase: CLOB
+`PostgresDatabase` : TEXT
 
-DB2Database: CLOB
+`UnsupportedDatabase` : CLOB
 
-MSSQLDatabase: \[varchar\](MAX)
+`DB2Database` : CLOB
 
-OracleDatabase: CLOB
+`MSSQLDatabase` : [varchar](MAX)
 
-HsqlDatabase: CLOB
+`OracleDatabase` : CLOB
 
-FirebirdDatabase: BLOB SUB_TYPE TEXT
+`HsqlDatabase` : CLOB
 
-DerbyDatabase: CLOB
+`FirebirdDatabase` : BLOB SUB_TYPE TEXT
 
-InformixDatabase: CLOB
+`DerbyDatabase` : CLOB
 
-SybaseDatabase: TEXT
+`InformixDatabase` : CLOB
 
-SybaseASADatabase: LONG VARCHAR
+`SybaseDatabase` : TEXT
 
-### currency
+`SybaseASADatabase` : LONG VARCHAR
 
-MySQLDatabase: DECIMAL
+## currency
 
-SQLiteDatabase: REAL
+`MySQLDatabase` : DECIMAL
 
-H2Database: DECIMAL
+`SQLiteDatabase` : REAL
 
-PostgresDatabase: DECIMAL
+`H2Database` : DECIMAL
 
-UnsupportedDatabase: DECIMAL
+`PostgresDatabase` : DECIMAL
 
-DB2Database: DECIMAL(19, 4)
+`UnsupportedDatabase` : DECIMAL
 
-MSSQLDatabase: \[money\]
+`DB2Database` : DECIMAL(19, 4)
 
-OracleDatabase: NUMBER(15, 2)
+`MSSQLDatabase` : [money]
 
-HsqlDatabase: DECIMAL
+`OracleDatabase` : NUMBER(15, 2)
 
-FirebirdDatabase: DECIMAL(18, 4)
+`HsqlDatabase` : DECIMAL
 
-DerbyDatabase: DECIMAL
+`FirebirdDatabase` : DECIMAL(18, 4)
 
-InformixDatabase: MONEY
+`DerbyDatabase` : DECIMAL
 
-SybaseDatabase: MONEY
+`InformixDatabase` : MONEY
 
-SybaseASADatabase: MONEY
+`SybaseDatabase` : MONEY
 
-### uuid
+`SybaseASADatabase` : MONEY
 
-MySQLDatabase: char(36)
+## uuid
 
-SQLiteDatabase: TEXT
+`MySQLDatabase` : char(36)
 
-H2Database: UUID
+`SQLiteDatabase` : TEXT
 
-PostgresDatabase: UUID
+`H2Database` : UUID
 
-UnsupportedDatabase: char(36)
+`PostgresDatabase` : UUID
 
-DB2Database: char(36)
+`UnsupportedDatabase` : char(36)
 
-MSSQLDatabase: \[uniqueidentifier\]
+`DB2Database` : char(36)
 
-OracleDatabase: RAW(16)
+`MSSQLDatabase` : [uniqueidentifier]
 
-HsqlDatabase: char(36)
+`OracleDatabase` : RAW(16)
 
-FirebirdDatabase: char(36)
+`HsqlDatabase` : char(36)
 
-DerbyDatabase: char(36)
+`FirebirdDatabase` : char(36)
 
-InformixDatabase: char(36)
+`DerbyDatabase` : char(36)
 
-SybaseDatabase: UNIQUEIDENTIFIER
+`InformixDatabase` : char(36)
 
-SybaseASADatabase: UNIQUEIDENTIFIER
+`SybaseDatabase` : UNIQUEIDENTIFIER
 
-### **Code used to get Types**
-
-`@Grab('org.liquibase:liquibase-core:3.5.1')`
-
-`import liquibase.database.core.*`
-`import liquibase.datatype.core.*`
-
-`def datatypes = [BooleanType,TinyIntType,IntType,MediumIntType,BigIntType,FloatType,DoubleType,DecimalType,NumberType,BlobType,DatabaseFunctionType,UnknownType,DateTimeType,TimeType,TimestampType,DateType,CharType,VarcharType,NCharType,NVarcharType,ClobType,CurrencyType,UUIDType]`
-`def databases = [MySQLDatabase, SQLiteDatabase, H2Database, PostgresDatabase, UnsupportedDatabase, DB2Database, MSSQLDatabase, OracleDatabase, HsqlDatabase, FirebirdDatabase, DerbyDatabase, InformixDatabase, SybaseDatabase, SybaseASADatabase]`
-`datatypes.each {`
-    `def datatype = it.newInstance()`
-    `datatype.finishInitialization("")`
-    `println datatype.name`
-    `databases.each { println "$it.simpleName: ${datatype.toDatabaseDataType(it.newInstance())}"}`
-    `println ''`
-`}`
+`SybaseASADatabase` : UNIQUEIDENTIFIER`
