@@ -1,13 +1,17 @@
 ---  
 title:        SQLNotes  
 layout:       default  
-permalink:    SQLNotes/SQLNotes  
-category:     SQLNotes    
-has_children: true    
+permalink:    SQLNotes/  
+category:     SQLNotes  
+has_children: true  
 share:        true  
 shortRepo:  
   - default  
   - sqlnotes    
 ---  
   
-# SQLNotes 
+<br/>  
+___  
+[Repo](https://github.com/14paxton/SQLNotes)  
+  
+***
